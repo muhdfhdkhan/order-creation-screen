@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Bites — Assignment 1</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 13mm 14mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #172033;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section {
+    break-after: page;
+  }
+
+  section:last-child {
+    break-after: auto;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+
+  h2 {
+    font-size: 17pt;
+    line-height: 1.15;
+    letter-spacing: -0.2pt;
+    margin: 0 0 3mm 0;
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+  }
+
+  h3 {
+    font-size: 11.5pt;
+    margin: 0 0 2mm 0;
+  }
+
+  .part-label {
+    color: #16834A;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 1.6pt;
+    margin-bottom: 2.4mm;
+  }
+
+  .qbadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10mm;
+    height: 10mm;
+    border-radius: 2.4mm;
+    background: #172033;
+    color: #FFFFFF;
+    font-size: 9.5pt;
+    flex: none;
+  }
+
+  .marks {
+    margin-left: auto;
+    color: #16834A;
+    background: #EAF6EF;
+    border: 1px solid #CBE7D6;
+    border-radius: 20mm;
+    padding: 1.1mm 3.2mm;
+    font-size: 8pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .lede {
+    color: #4B5668;
+    font-size: 10.2pt;
+    margin-bottom: 3.5mm;
+  }
+
+  ul {
+    margin: 0 0 4mm 0;
+    padding-left: 5mm;
+  }
+
+  li {
+    margin-bottom: 1.3mm;
+  }
+
+  li b { color: #172033; }
+
+  code, .mono {
+    font-family: "Cascadia Mono", Consolas, monospace;
+  }
+
+  code {
+    background: #F1F4F8;
+    border: 1px solid #E3E8EF;
+    border-radius: 1.2mm;
+    padding: 0.2mm 1mm;
+    font-size: 8.6pt;
+    color: #1E3A5F;
+  }
+
+  /* ---------- COVER ---------- */
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 264mm;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 10mm;
+    align-items: start;
+  }
+
+  .cover .eyebrow {
+    color: #16834A;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 1.5pt;
+    margin-bottom: 4mm;
+  }
+
+  .cover h1 {
+    font-size: 34pt;
+    line-height: 1;
+    letter-spacing: -1pt;
+    margin-bottom: 2mm;
+  }
+
+  .cover-sub {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #16834A;
+    margin-bottom: 4mm;
+  }
+
+  .cover-note {
+    color: #5B6678;
+    font-size: 9.8pt;
+    margin-bottom: 6mm;
+    max-width: 98mm;
+  }
+
+  table.meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  table.meta th {
+    text-align: left;
+    width: 26mm;
+    color: #677285;
+    font-weight: 600;
+    padding: 1.5mm 0;
+    vertical-align: bottom;
+    border-bottom: 1px solid #E7EBF1;
+  }
+
+  table.meta td {
+    padding: 1.5mm 0;
+    border-bottom: 1px solid #E7EBF1;
+    vertical-align: bottom;
+  }
+
+  .repo {
+    margin-top: 5mm;
+    display: inline-block;
+    background: #172033;
+    color: #FFFFFF;
+    border-radius: 2.5mm;
+    padding: 2.6mm 4mm;
+    font-size: 8.4pt;
+  }
+
+  .repo span {
+    color: #9FE3BC;
+    font-family: "Cascadia Mono", Consolas, monospace;
+  }
+
+  .cover-toc {
+    margin-top: 8mm;
+    border-top: 1px solid #E7EBF1;
+    padding-top: 4mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .cover-toc .toc-tag {
+    display: inline-block;
+    background: #EAF6EF;
+    color: #16834A;
+    border: 1px solid #CBE7D6;
+    border-radius: 20mm;
+    padding: 0.7mm 2.6mm;
+    font-size: 7pt;
+    font-weight: 800;
+    letter-spacing: 0.6pt;
+    margin-bottom: 1.8mm;
+  }
+
+  .cover-toc b {
+    display: block;
+    font-size: 9.4pt;
+    line-height: 1.25;
+    margin-bottom: 0.8mm;
+  }
+
+  .cover-toc p {
+    font-size: 8pt;
+    color: #677285;
+    line-height: 1.35;
+  }
+
+  .cover-right {
+    text-align: center;
+    padding-top: 2mm;
+  }
+
+  .cover-phone {
+    width: 60mm;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #D6DEE9;
+    border-radius: 7mm;
+  }
+
+  .cover-caption {
+    margin-top: 3mm;
+    color: #677285;
+    font-size: 8.2pt;
+  }
+
+  .cover-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm;
+    margin-top: 8mm;
+  }
+
+  .cover-strip > div {
+    background: #F5F8FB;
+    border: 1px solid #E1E7EF;
+    border-radius: 3mm;
+    padding: 3mm;
+    text-align: center;
+  }
+
+  .cover-strip strong {
+    display: block;
+    font-size: 13pt;
+    color: #172033;
+    line-height: 1.2;
+  }
+
+  .cover-strip span {
+    color: #677285;
+    font-size: 8pt;
+  }
+
+  /* ---------- SHOTS ---------- */
+
+  .shots {
+    display: flex;
+    justify-content: center;
+    gap: 9mm;
+    margin: 4mm 0 3mm 0;
+    break-inside: avoid;
+  }
+
+  .shots figure {
+    margin: 0;
+    text-align: center;
+  }
+
+  .shots img {
+    display: block;
+    width: 72mm;
+    border: 1px solid #D6DEE9;
+    border-radius: 5.5mm;
+  }
+
+  .shots.q3 img {
+    width: 64mm;
+  }
+
+  figcaption {
+    margin-top: 2mm;
+    color: #5B6678;
+    font-size: 8.2pt;
+    line-height: 1.3;
+  }
+
+  .shot-wide {
+    text-align: center;
+    margin: 4mm 0 3mm 0;
+    break-inside: avoid;
+  }
+
+  .shot-wide img {
+    width: 82mm;
+    border: 1px solid #D6DEE9;
+    border-radius: 5mm;
+  }
+
+  /* ---------- CALLOUTS ---------- */
+
+  .callout {
+    background: #F5F8FB;
+    border: 1px solid #E1E7EF;
+    border-left: 3mm solid #16834A;
+    border-radius: 2mm;
+    padding: 3.4mm 4mm;
+    margin: 3mm 0 4mm 0;
+    break-inside: avoid;
+  }
+
+  .callout .title {
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 1pt;
+    color: #16834A;
+    margin-bottom: 1.6mm;
+  }
+
+  .callout p {
+    color: #4B5668;
+    font-size: 9.2pt;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+
+  .mini-card {
+    border: 1px solid #E1E7EF;
+    border-radius: 2.4mm;
+    padding: 3mm;
+    background: #FFFFFF;
+    break-inside: avoid;
+  }
+
+  .mini-card .label {
+    font-size: 7.8pt;
+    font-weight: 800;
+    letter-spacing: 0.8pt;
+    color: #677285;
+    margin-bottom: 1.5mm;
+  }
+
+  .mini-card p {
+    font-size: 8.8pt;
+    color: #4B5668;
+  }
+
+  /* ---------- TABLES ---------- */
+
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.1pt;
+    line-height: 1.32;
+    break-inside: avoid;
+  }
+
+  table.grid th,
+  table.grid td {
+    border: 1px solid #DDE3EC;
+    padding: 2.1mm 2.2mm;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.grid thead th {
+    background: #EAF6EF;
+    color: #172033;
+    font-size: 8.2pt;
+  }
+
+  table.grid tbody tr:nth-child(even) td {
+    background: #FAFBFD;
+  }
+
+  table.grid td:first-child {
+    font-weight: 600;
+    color: #263247;
+    background: #F5F7FA;
+  }
+
+  .db-name {
+    display: block;
+    font-size: 8.6pt;
+    font-weight: 800;
+    color: #172033;
+  }
+
+  .db-link {
+    display: block;
+    margin-top: 1.2mm;
+    font-size: 6.5pt;
+    font-weight: 400;
+    color: #16834A;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
+  .q5-table td:nth-child(1) { width: 25%; }
+  .q5-table td:nth-child(2) { width: 15%; font-weight: 700; color: #16834A; background: #FFFFFF; }
+  .q5-table tbody tr:nth-child(even) td:nth-child(2) { background: #FFFFFF; }
+
+  .offline-table td:nth-child(1) { width: 24%; }
+  .offline-table td:nth-child(2) { width: 17%; font-weight: 700; background: #FFFFFF; }
+  .offline-table tbody tr:nth-child(even) td:nth-child(2) { background: #FFFFFF; }
+  .ok { color: #16834A; }
+  .stop { color: #B42318; }
+
+  .sources {
+    margin-top: 4mm;
+    background: #F5F8FB;
+    border: 1px solid #E1E7EF;
+    border-radius: 2.4mm;
+    padding: 3.2mm 4mm;
+    font-size: 7.4pt;
+    color: #4B5668;
+  }
+
+  .sources div { margin-bottom: 1.1mm; word-break: break-all; }
+  .sources b { color: #172033; }
+
+  /* ---------- CHECKLIST ---------- */
+
+  table.checklist {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin-top: 1mm;
+  }
+
+  table.checklist td {
+    padding: 2mm 2mm;
+    border-bottom: 1px solid #E7EBF1;
+    vertical-align: top;
+  }
+
+  table.checklist td:first-child {
+    width: 7mm;
+    color: #16834A;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .note {
+    color: #677285;
+    font-size: 8.4pt;
+    margin-top: 3mm;
+  }
+
+  /* ---------- CLOSING ---------- */
+
+  .change-box {
+    border: 1px solid #CBE7D6;
+    background: #F3FAF6;
+    border-radius: 3mm;
+    padding: 4mm;
+    margin: 4mm 0;
+    break-inside: avoid;
+  }
+
+  .change-box .title {
+    color: #16834A;
+    font-weight: 800;
+    font-size: 10.5pt;
+    margin-bottom: 2mm;
+  }
+
+  .conclusion {
+    background: #172033;
+    color: #FFFFFF;
+    border-radius: 3mm;
+    padding: 4mm;
+    margin-top: 4mm;
+  }
+
+  .conclusion b { color: #9FE3BC; }
+  .conclusion p { font-size: 9.4pt; color: #E8EDF4; }
+
+  .commit-block {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 7.6pt;
+    line-height: 1.65;
+    background: #F5F7FA;
+    border: 1px solid #E1E7EF;
+    border-radius: 2.4mm;
+    padding: 3.4mm 4mm;
+    margin-top: 2.5mm;
+    white-space: pre;
+  }
+
+  .submit-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5mm;
+    margin-top: 5mm;
+  }
+
+  .footer-note {
+    margin-top: 6mm;
+    padding-top: 3mm;
+    border-top: 1px solid #E1E7EF;
+    color: #8A94A6;
+    font-size: 7.6pt;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="cover">
+  <div>
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="eyebrow">CSI-513 · MOBILE APPLICATION DEVELOPMENT</div>
+        <h1>Assignment 1</h1>
+        <div class="cover-sub">Campus Cafe Menu and Data</div>
+        <p class="cover-note">
+          Part A is a menu app built with Expo Router and React Native.
+          Part B decides where the cafe should keep its data, with offline behaviour for each choice.
+        </p>
+        <table class="meta">
+          <tr><th>Student name</th><td>______________________________</td></tr>
+          <tr><th>Roll number</th><td>______________________________</td></tr>
+          <tr><th>Course</th><td>CSI-513 Mobile Application Development</td></tr>
+          <tr><th>Class</th><td>BS 5th Bridging</td></tr>
+          <tr><th>Marks</th><td>10 marks · Individual work</td></tr>
+          <tr><th>Date</th><td>07 December 2026</td></tr>
+        </table>
+        <div class="repo">GitHub: <span>github.com/muhdfhdkhan/order-creation-screen</span></div>
+
+        <div class="cover-toc">
+          <div>
+            <span class="toc-tag">PART A</span>
+            <b>Menu app with FlatList</b>
+            <p>Q1 Menu list · Q2 Menu card · Q3 Order total</p>
+          </div>
+          <div>
+            <span class="toc-tag">PART B</span>
+            <b>Where should the cafe keep its data?</b>
+            <p>Q4 Database comparison · Q5 Decisions and offline plan</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <img class="cover-phone" src="../screenshots/01-q1-menu-list.png" alt="Campus Bites menu app">
+        <div class="cover-caption">Campus Bites · Expo Router app</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cover-strip">
+      <div><strong>5</strong><span>menu items</span></div>
+      <div><strong>FlatList</strong><span>menu rendering</span></div>
+      <div><strong>Rs. 280</strong><span>sample order total</span></div>
+      <div><strong>4</strong><span>databases compared</span></div>
+    </div>
+    <div class="footer-note">
+      <span>Campus Bites — Assignment 1</span>
+      <span>Part A: Q1–Q3 · Part B: Q4–Q5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q1 ================= -->
+<section>
+  <div class="part-label">PART A · MENU APP WITH FLATLIST</div>
+  <h2><span class="qbadge">Q1</span> Menu List <span class="marks">2 marks</span></h2>
+  <p class="lede">
+    The app is named <b>Campus Bites</b> and shows five food items in a <code>FlatList</code>. Each item has an
+    <code>id</code>, a <code>name</code> and a <code>price</code>. The count above the list is calculated from
+    <code>menuItems.length</code>, and the list has an empty state for when the array is empty.
+  </p>
+  <ul>
+    <li><b>Menu items:</b> Chicken Burger (Rs. 180), Zinger Burger (Rs. 250), Club Sandwich (Rs. 220), French Fries (Rs. 100), Cold Drink (Rs. 60).</li>
+    <li><b>Live count:</b> the header reads “5 items on the menu”; it is not hard-coded.</li>
+    <li><b>Empty state:</b> the <code>ListEmptyComponent</code> shows “No items found”, and the count becomes “0 items on the menu”.</li>
+    <li><b>How it was tested:</b> the <b>Test empty list</b> link clears the array; <b>Restore menu</b> brings the five items back.</li>
+  </ul>
+
+  <div class="shots">
+    <figure>
+      <img src="../screenshots/01-q1-menu-list.png" alt="Q1 menu list">
+      <figcaption>Q1 — five items in the FlatList, with the live count above it.</figcaption>
+    </figure>
+    <figure>
+      <img src="../screenshots/02-q1-empty-list.png" alt="Q1 empty list">
+      <figcaption>Q1 — after emptying the array: “0 items on the menu” and “No items found”.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= Q2 + Q3 TEXT ================= -->
+<section>
+  <h2><span class="qbadge">Q2</span> Menu Card <span class="marks">2 marks</span></h2>
+  <p class="lede">
+    <code>components/MenuCard.js</code> takes <code>name</code>, <code>price</code>, <code>details</code> and
+    <code>onPress</code>. It shows them inside a card with a border and padding, and it is used for every row of the list.
+  </p>
+  <ul>
+    <li><b>Price format:</b> “Rs. 180”.</li>
+    <li><b>Details fallback:</b> when <code>details</code> is not passed, the card shows “No details yet”.</li>
+    <li><b>Variety:</b> Chicken Burger, Zinger Burger and Club Sandwich have details; French Fries and Cold Drink do not.</li>
+  </ul>
+
+  <div class="shot-wide">
+    <img src="../screenshots/03-q2-menu-cards.png" alt="Q2 menu cards">
+    <div class="caption">Q2 — bordered, padded cards. The first three show details; the last card shows the “No details yet” fallback.</div>
+  </div>
+
+  <h2 style="margin-top:8mm"><span class="qbadge">Q3</span> Order Total <span class="marks">1 mark</span></h2>
+  <p class="lede">
+    Tapping a card adds that item to the order. The screen passes an <code>onPress</code> function to
+    <code>MenuCard</code> and keeps the count and total in state variables on the screen.
+  </p>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="label">STATE ON THE SCREEN</div>
+      <p><code>orderCount</code> and <code>orderTotal</code> are declared with <code>useState</code>. Every tap updates both values.</p>
+    </div>
+    <div class="mini-card">
+      <div class="label">HANDLER NAMING</div>
+      <p><code>handleAddToOrder</code>, <code>handleClear</code>, <code>handleShowEmptyMenu</code> and <code>handleRestoreMenu</code> all begin with <b>handle</b>.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="title">WHAT THE SCREEN SHOWS</div>
+    <p>
+      Below the list: <b>Items: 2</b> and <b>Total: Rs. 280</b> after tapping Chicken Burger (Rs. 180) and French Fries (Rs. 100).
+      The <b>Clear Order</b> button calls <code>handleClear</code> and returns both values to zero. Screenshots are on the next page.
+    </p>
+  </div>
+</section>
+
+<!-- ================= Q3 SHOTS + CHECKLIST ================= -->
+<section>
+  <div class="part-label">PART A · Q3 VERIFICATION</div>
+  <h2><span class="qbadge">Q3</span> Order in Action</h2>
+
+  <div class="shots q3">
+    <figure>
+      <img src="../screenshots/04-q3-order.png" alt="Q3 order total">
+      <figcaption>After tapping Chicken Burger and French Fries: <b>Items: 2</b>, <b>Total: Rs. 280</b>.</figcaption>
+    </figure>
+    <figure>
+      <img src="../screenshots/05-q3-cleared.png" alt="Q3 cleared order">
+      <figcaption>After pressing <b>Clear Order</b>: <b>Items: 0</b>, <b>Total: Rs. 0</b>.</figcaption>
+    </figure>
+  </div>
+
+  <h3 style="margin-top:7mm">Test checklist</h3>
+  <table class="checklist">
+    <tr><td>✓</td><td>App opens with five cards and the header “5 items on the menu”.</td></tr>
+    <tr><td>✓</td><td>“Test empty list” makes the count 0 and shows “No items found”.</td></tr>
+    <tr><td>✓</td><td>“Restore menu” brings all five items back.</td></tr>
+    <tr><td>✓</td><td>Every row is a MenuCard with a border, padding and a price beginning with “Rs.”.</td></tr>
+    <tr><td>✓</td><td>Items without details show “No details yet”.</td></tr>
+    <tr><td>✓</td><td>Two taps show “Items: 2” and “Total: Rs. 280”; Clear Order returns both to zero.</td></tr>
+  </table>
+
+  <div class="callout" style="margin-top:6mm">
+    <div class="title">IMPLEMENTATION FILES</div>
+    <p>
+      <code>app/index.js</code> holds the menu array, the FlatList, the empty-state test and the order state.
+      <code>components/MenuCard.js</code> is the reusable card.
+      <code>app/_layout.js</code> configures Expo Router, the safe-area provider and the status bar.
+      Styles use <code>StyleSheet.create</code> only.
+    </p>
+  </div>
+</section>
+
+<!-- ================= Q4 ================= -->
+<section>
+  <div class="part-label">PART B · WHERE SHOULD THE CAFE KEEP ITS DATA?</div>
+  <h2><span class="qbadge">Q4</span> Know Your Databases <span class="marks">1 mark</span></h2>
+  <p class="lede">
+    Two local databases and two cloud databases, compared across the five required rows. Each box is kept short
+    (three to six words) and the documentation link used is shown under each database name.
+  </p>
+
+  <table class="grid">
+    <thead>
+      <tr>
+        <th style="width:22%">Comparison</th>
+        <th style="width:19.5%"><span class="db-name">AsyncStorage</span><span class="db-link">docs.expo.dev/versions/latest/sdk/async-storage/</span></th>
+        <th style="width:19.5%"><span class="db-name">SQLite</span><span class="db-link">docs.expo.dev/versions/latest/sdk/sqlite/</span></th>
+        <th style="width:19.5%"><span class="db-name">Supabase</span><span class="db-link">supabase.com/docs/guides/getting-started/tutorials/with-expo-react-native</span></th>
+        <th style="width:19.5%"><span class="db-name">Firebase Firestore</span><span class="db-link">firebase.google.com/docs/firestore</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Storage structure</td>
+        <td>Key-value pairs (NoSQL)</td>
+        <td>Relational tables (SQL)</td>
+        <td>Relational tables (PostgreSQL)</td>
+        <td>Collections and documents (NoSQL)</td>
+      </tr>
+      <tr>
+        <td>Best data type</td>
+        <td>Small flexible values</td>
+        <td>Structured related records</td>
+        <td>Structured relational records</td>
+        <td>Flexible document records</td>
+      </tr>
+      <tr>
+        <td>Offline support</td>
+        <td>Works fully on device</td>
+        <td>Works fully on device</td>
+        <td>Needs local cache sync</td>
+        <td>Caches data, syncs later</td>
+      </tr>
+      <tr>
+        <td>Ideal use case</td>
+        <td>Preferences and session data</td>
+        <td>Local menu and cart</td>
+        <td>Shared orders and menu</td>
+        <td>Real-time shared app data</td>
+      </tr>
+      <tr>
+        <td>Scalability</td>
+        <td>One device only</td>
+        <td>One device, local</td>
+        <td>Managed cloud PostgreSQL</td>
+        <td>Managed cloud document database</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sources">
+    <div><b>Sources used:</b></div>
+    <div>1. AsyncStorage — https://docs.expo.dev/versions/latest/sdk/async-storage/</div>
+    <div>2. SQLite (expo-sqlite) — https://docs.expo.dev/versions/latest/sdk/sqlite/</div>
+    <div>3. Supabase — https://supabase.com/docs/guides/getting-started/tutorials/with-expo-react-native</div>
+    <div>4. Firebase Firestore — https://firebase.google.com/docs/firestore</div>
+  </div>
+
+  <div class="callout">
+    <div class="title">WHY THESE FOUR</div>
+    <p>
+      AsyncStorage and SQLite cover the two common local models (key-value and relational). Supabase and Firestore
+      cover the two common cloud models (PostgreSQL and document NoSQL), so the cafe choices in Q5 can compare both.
+    </p>
+  </div>
+</section>
+
+<!-- ================= Q5 + OFFLINE ================= -->
+<section>
+  <h2><span class="qbadge">Q5</span> Decide for the Cafe <span class="marks">2 marks</span></h2>
+  <p class="lede">
+    One database is chosen for each kind of cafe data. Each reason points to a specific row of the Q4 table.
+  </p>
+
+  <table class="grid q5-table">
+    <thead>
+      <tr>
+        <th>Cafe data</th>
+        <th>Database</th>
+        <th>Reason (based on a table row)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>a) Menu and prices, changed daily by the owner</td>
+        <td>Supabase</td>
+        <td><b>Ideal use case</b> row: one central menu shared with every student, so the owner updates it once.</td>
+      </tr>
+      <tr>
+        <td>b) Student's favourite items, kept on the phone</td>
+        <td>AsyncStorage</td>
+        <td><b>Storage structure</b> row: simple key-value pairs are enough for a short favourites list.</td>
+      </tr>
+      <tr>
+        <td>c) Cart, before the order is placed</td>
+        <td>SQLite</td>
+        <td><b>Offline support</b> row: works fully on the device, so the cart survives with no internet.</td>
+      </tr>
+      <tr>
+        <td>d) Confirmed orders, which staff must see</td>
+        <td>Supabase</td>
+        <td><b>Ideal use case</b> row: shared orders visible to all cafe staff from the cloud.</td>
+      </tr>
+      <tr>
+        <td>e) Student's login session</td>
+        <td>AsyncStorage</td>
+        <td><b>Storage structure</b> row: a session token fits as one key-value pair. Production apps should use SecureStore for tokens.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:7mm">What happens if the cafe's internet is down for one hour?</h3>
+  <table class="grid offline-table">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Result</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Menu and prices</td>
+        <td class="stop">Stops (unless cached)</td>
+        <td>It is read from Supabase only, so a fresh menu cannot be fetched.</td>
+      </tr>
+      <tr>
+        <td>Favourite items</td>
+        <td class="ok">Works</td>
+        <td>Stored in AsyncStorage on the phone.</td>
+      </tr>
+      <tr>
+        <td>Cart</td>
+        <td class="ok">Works</td>
+        <td>Stored in local SQLite tables on the phone.</td>
+      </tr>
+      <tr>
+        <td>Confirmed orders</td>
+        <td class="stop">Stops</td>
+        <td>New orders cannot reach the cafe's Supabase database, so staff do not see them.</td>
+      </tr>
+      <tr>
+        <td>Login session</td>
+        <td class="ok">Works for now</td>
+        <td>The token is stored locally, but token refresh and server checks fail once it expires.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    With this design, <b>three things keep working</b> (favourites, cart, and the stored session for a while) and
+    <b>two stop</b> (a fresh menu and confirmed orders).
+  </p>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section>
+  <div class="part-label">PART B · OFFLINE IMPROVEMENT AND CONCLUSION</div>
+  <h2>Change One Choice to Reduce What Stops</h2>
+
+  <div class="change-box">
+    <div class="title">Change: menu from Supabase-only → SQLite cache + Supabase sync</div>
+    <p>
+      The app saves the last downloaded menu in SQLite and reads it first. If the internet is down, students still see
+      the last menu and prices instead of nothing. When the connection returns, the app fetches the current menu from
+      Supabase and updates the local copy, so the cafe owner still maintains one central cloud menu.
+    </p>
+    <p style="margin-top:2.5mm">
+      Now only <b>confirmed orders</b> really stop during the outage (and session refresh pauses). This is fewer
+      failures than before. A production app would also add an offline order queue (“outbox”) and sync it when the
+      network returns.
+    </p>
+  </div>
+
+  <div class="conclusion">
+    <p><b>Conclusion.</b> Use the cloud for data that students and staff share (menu, confirmed orders), and local
+    storage for phone-specific data and offline work (favourites, cart, cached menu and session).</p>
+  </div>
+
+  <div class="submit-grid">
+    <div>
+      <h3>Submission checklist</h3>
+      <table class="checklist">
+        <tr><td>✓</td><td>Part A app with Q1, Q2 and Q3 working</td></tr>
+        <tr><td>✓</td><td>Part B table, choices and offline answer</td></tr>
+        <tr><td>✓</td><td>Screenshots for Q1 (list and empty), Q2 and Q3 (order and cleared)</td></tr>
+        <tr><td>✓</td><td>One git commit per question</td></tr>
+        <tr><td>✓</td><td>Repository uploaded to GitHub</td></tr>
+        <tr><td>&nbsp;</td><td>Print this PDF and attach it to the hard copy</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3>Repository and commits</h3>
+      <div class="repo" style="margin-top:0">github.com/muhdfhdkhan/order-creation-screen</div>
+      <div class="commit-block">b4ac0ac  chore: scaffold Expo Router project
+307a9b5  feat(Q1): show cafe name and five items
+058e86b  feat(Q2): render every row with MenuCard
+eee69f2  feat(Q3): order count, total, Clear Order
+5508832  docs(part-b): database comparison
+303defd  docs: README and screenshots
+6135149  chore: peer dependencies
+3a324c4  docs: link the GitHub repository</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Campus Bites — Assignment 1 · CSI-513</span>
+    <span>Prepared for hard-copy submission</span>
+  </div>
+</section>
+
+</body>
+</html>

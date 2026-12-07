@@ -7,6 +7,7 @@ Solution for **Assignment 1: Campus Cafe Menu and Data** (CSI-513 Mobile Applica
 | Part A — menu app (Q1–Q3) | `app/index.js`, `components/MenuCard.js` |
 | Part B — database decisions (Q4–Q5) | [`Part_B_Answers.md`](Part_B_Answers.md) |
 | Output screenshots | `screenshots/` |
+| Printable hard-copy PDF | [`submission/Campus_Bites_Assignment_1.pdf`](submission/Campus_Bites_Assignment_1.pdf) |
 
 ## Run the app
 
@@ -36,6 +37,9 @@ campus_bites_solution/
 │   ├── 03-q2-menu-cards.png
 │   ├── 04-q3-order.png
 │   └── 05-q3-cleared.png
+├── submission/
+│   ├── Campus_Bites_Assignment_1.pdf    # ready to print
+│   └── Campus_Bites_Assignment_1.html   # editable source
 ├── Part_B_Answers.md       # Q4 + Q5 answers
 ├── app.json
 ├── package.json
@@ -90,6 +94,12 @@ campus_bites_solution/
 ### Q3 — After Clear Order
 ![Q3 cleared order](screenshots/05-q3-cleared.png)
 
+## Printable submission (hard copy)
+
+[`submission/Campus_Bites_Assignment_1.pdf`](submission/Campus_Bites_Assignment_1.pdf) contains the complete hard-copy submission: cover page, all five app screenshots, the Part B tables and offline answer, and the commit history. It is A4 and ready to print.
+
+The cover has blank lines for your **name and roll number**. To edit them, open [`submission/Campus_Bites_Assignment_1.html`](submission/Campus_Bites_Assignment_1.html), fill in the fields, then print it to PDF from a browser (A4, no headers/footers).
+
 ## Part B summary
 
 Full table, reasons and the offline analysis are in [`Part_B_Answers.md`](Part_B_Answers.md).
@@ -118,6 +128,7 @@ eee69f2 feat(Q3): track order count and total, and add Clear Order
 - [x] One git commit per question
 - [x] Push this folder to your own GitHub repository
 - [x] Add the repository link below and attach it to the hard copy
-- [ ] Print the screenshots and Part B answers
+- [x] Printable PDF generated
+- [ ] Fill in your name and roll number, then print the PDF
 
 Repository: `https://github.com/muhdfhdkhan/order-creation-screen`
