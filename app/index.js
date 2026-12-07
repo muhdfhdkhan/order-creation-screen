@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import MenuCard from '../components/MenuCard';
 
 const CAFE_NAME = 'Campus Bites';
 
+// Some items have details and some do not, so the MenuCard fallback
+// ("No details yet") can be seen in the list.
 const initialMenu = [
-  { id: '1', name: 'Chicken Burger', price: 180 },
-  { id: '2', name: 'Zinger Burger', price: 250 },
-  { id: '3', name: 'Club Sandwich', price: 220 },
+  { id: '1', name: 'Chicken Burger', price: 180, details: 'Grilled chicken, lettuce and house sauce.' },
+  { id: '2', name: 'Zinger Burger', price: 250, details: 'Crispy chicken fillet with spicy mayo.' },
+  { id: '3', name: 'Club Sandwich', price: 220, details: 'Triple-decker with chicken and egg.' },
   { id: '4', name: 'French Fries', price: 100 },
   { id: '5', name: 'Cold Drink', price: 60 }
 ];
@@ -25,19 +28,22 @@ export default function HomeScreen() {
 
   function renderMenuItem({ item }) {
     return (
-      <View style={styles.row}>
-        <Text style={styles.itemName}>{item.name}</Text>
-        <Text style={styles.itemPrice}>Rs. {item.price}</Text>
-      </View>
+      <MenuCard
+        name={item.name}
+        price={item.price}
+        details={item.details}
+      />
     );
   }
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <Text style={styles.eyebrow}>UNIVERSITY CAFETERIA</Text>
-        <Text style={styles.cafeName}>{CAFE_NAME}</Text>
-        <Text style={styles.subtitle}>Fresh food at friendly prices.</Text>
+        <View style={styles.header}>
+          <Text style={styles.eyebrow}>UNIVERSITY CAFETERIA</Text>
+          <Text style={styles.cafeName}>{CAFE_NAME}</Text>
+          <Text style={styles.subtitle}>Fresh food at friendly prices.</Text>
+        </View>
 
         <View style={styles.countRow}>
           <Text style={styles.count}>{menuItems.length} items on the menu</Text>
@@ -60,6 +66,7 @@ export default function HomeScreen() {
           ListEmptyComponent={
             <View style={styles.emptyBox}>
               <Text style={styles.emptyTitle}>No items found</Text>
+              <Text style={styles.emptyText}>The menu is empty right now.</Text>
             </View>
           }
           contentContainerStyle={menuItems.length === 0 ? styles.emptyContent : styles.listContent}
@@ -80,6 +87,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 16
   },
+  header: {
+    marginBottom: 16
+  },
   eyebrow: {
     color: '#16834A',
     fontSize: 11,
@@ -95,8 +105,7 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#687386',
     fontSize: 14,
-    marginTop: 4,
-    marginBottom: 16
+    marginTop: 4
   },
   countRow: {
     flexDirection: 'row',
@@ -134,26 +143,9 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700'
   },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#DDE3EC',
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 10
-  },
-  itemName: {
-    color: '#172033',
-    fontSize: 16,
-    fontWeight: '700'
-  },
-  itemPrice: {
-    color: '#16834A',
-    fontSize: 15,
-    fontWeight: '800',
-    marginLeft: 12
+  emptyText: {
+    color: '#687386',
+    fontSize: 13,
+    marginTop: 5
   }
 });
