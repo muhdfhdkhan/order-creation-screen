@@ -98,7 +98,7 @@ campus_bites_solution/
 
 [`submission/Campus_Bites_Assignment_1.pdf`](submission/Campus_Bites_Assignment_1.pdf) contains the complete hard-copy submission: cover page, all five app screenshots, the Part B tables and offline answer, and the commit history. It is A4 and ready to print.
 
-The cover has blank lines for your **name and roll number**. To edit them, open [`submission/Campus_Bites_Assignment_1.html`](submission/Campus_Bites_Assignment_1.html), fill in the fields, then print it to PDF from a browser (A4, no headers/footers).
+The cover is personalized for **Muhammad Fahad Khan — 241950 — BSCS 5th Morning A**. To change any detail, open [`submission/Campus_Bites_Assignment_1.html`](submission/Campus_Bites_Assignment_1.html), edit it, then print it to PDF from a browser (A4, no headers/footers).
 
 ## Part B summary
 
@@ -129,6 +129,7 @@ eee69f2 feat(Q3): track order count and total, and add Clear Order
 - [x] Push this folder to your own GitHub repository
 - [x] Add the repository link below and attach it to the hard copy
 - [x] Printable PDF generated
-- [ ] Fill in your name and roll number, then print the PDF
+- [x] Cover personalized: Muhammad Fahad Khan, 241950, BSCS 5th Morning A
+- [ ] Print the PDF and attach it to the hard copy
 
 Repository: `https://github.com/muhdfhdkhan/order-creation-screen`
