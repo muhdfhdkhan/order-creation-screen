@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Campus Bites",
+    "slug": "campus-bites",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "campusbites",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
