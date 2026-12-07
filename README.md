@@ -116,8 +116,8 @@ eee69f2 feat(Q3): track order count and total, and add Clear Order
 - [x] Part B table, choices and offline answer
 - [x] Screenshots for Q1 (list and empty), Q2 and Q3 (order and cleared)
 - [x] One git commit per question
-- [ ] Push this folder to your own GitHub repository
-- [ ] Add the repository link below and attach it to the hard copy
+- [x] Push this folder to your own GitHub repository
+- [x] Add the repository link below and attach it to the hard copy
 - [ ] Print the screenshots and Part B answers
 
-Repository: `https://github.com/<your-username>/campus-bites`
+Repository: `https://github.com/muhdfhdkhan/order-creation-screen`
