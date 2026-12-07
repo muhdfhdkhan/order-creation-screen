@@ -5,8 +5,8 @@ import MenuCard from '../components/MenuCard';
 
 const CAFE_NAME = 'Campus Bites';
 
-// Some items have details and some do not, so the MenuCard fallback
-// ("No details yet") can be seen in the list.
+// Five food items. Some have details, some do not, so the MenuCard
+// fallback ("No details yet") can be demonstrated.
 const initialMenu = [
   { id: '1', name: 'Chicken Burger', price: 180, details: 'Grilled chicken, lettuce and house sauce.' },
   { id: '2', name: 'Zinger Burger', price: 250, details: 'Crispy chicken fillet with spicy mayo.' },
@@ -16,7 +16,22 @@ const initialMenu = [
 ];
 
 export default function HomeScreen() {
+  // Menu data is kept in state so the empty list can be tested.
   const [menuItems, setMenuItems] = useState(initialMenu);
+
+  // Order count and order total live on this screen.
+  const [orderCount, setOrderCount] = useState(0);
+  const [orderTotal, setOrderTotal] = useState(0);
+
+  function handleAddToOrder(item) {
+    setOrderCount(previousCount => previousCount + 1);
+    setOrderTotal(previousTotal => previousTotal + item.price);
+  }
+
+  function handleClear() {
+    setOrderCount(0);
+    setOrderTotal(0);
+  }
 
   function handleShowEmptyMenu() {
     setMenuItems([]);
@@ -32,6 +47,7 @@ export default function HomeScreen() {
         name={item.name}
         price={item.price}
         details={item.details}
+        onPress={() => handleAddToOrder(item)}
       />
     );
   }
@@ -72,6 +88,17 @@ export default function HomeScreen() {
           contentContainerStyle={menuItems.length === 0 ? styles.emptyContent : styles.listContent}
           showsVerticalScrollIndicator={false}
         />
+
+        <View style={styles.orderBox}>
+          <Text style={styles.orderTitle}>Your Order</Text>
+          <View style={styles.orderRow}>
+            <Text style={styles.orderText}>Items: {orderCount}</Text>
+            <Text style={styles.total}>Total: Rs. {orderTotal}</Text>
+          </View>
+          <TouchableOpacity style={styles.clearButton} onPress={handleClear} accessibilityRole="button">
+            <Text style={styles.clearText}>Clear Order</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -147,5 +174,46 @@ const styles = StyleSheet.create({
     color: '#687386',
     fontSize: 13,
     marginTop: 5
+  },
+  orderBox: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DDE3EC',
+    borderRadius: 14,
+    padding: 14,
+    marginTop: 4,
+    marginBottom: 6
+  },
+  orderTitle: {
+    color: '#172033',
+    fontSize: 16,
+    fontWeight: '800',
+    marginBottom: 9
+  },
+  orderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 11
+  },
+  orderText: {
+    color: '#4B5668',
+    fontSize: 14
+  },
+  total: {
+    color: '#16834A',
+    fontSize: 15,
+    fontWeight: '800'
+  },
+  clearButton: {
+    backgroundColor: '#172033',
+    borderRadius: 9,
+    padding: 12,
+    alignItems: 'center'
+  },
+  clearText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700'
   }
 });
